@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spelling Bee Game</title>
+  <meta name="description" content="Accessible Spelling Bee game with difficulty selection, scoring, and progress.">
+  <link rel="stylesheet" href="style.css">
+</head>
+  <body>
+  <div class="title-bar">
+    <h1 class="site-title">Spelling Bee 🐝</h1>
+  </div>
+
+  <nav class="site-nav" aria-label="Game navigation">
+    <form id="settings-form">
+      <fieldset>
+        <legend>Difficulty</legend>
+        <div class="difficulty">
+          <input type="radio" id="difficulty-easy" name="difficulty" value="easy" checked>
+          <label for="difficulty-easy">Easy</label>
+          <input type="radio" id="difficulty-medium" name="difficulty" value="medium">
+          <label for="difficulty-medium">Medium</label>
+          <input type="radio" id="difficulty-hard" name="difficulty" value="hard">
+          <label for="difficulty-hard">Hard</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Language</legend>
+        <div class="language-select">
+          <label for="language" class="visually-hidden">Language</label>
+          <select id="language" name="language">
+            <option value="en" selected>English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="ko">한국어</option>
+          </select>
+        </div>
+      </fieldset>
+      <button type="button" id="new-game">Start Game</button>
+    </form>
+  </nav>
+
+  <main id="main" class="layout">
+    <section id="game-area" class="game" aria-labelledby="game-title">
+      <h2 id="game-title">Game Area</h2>
+
+      <div id="letters" role="group" aria-label="Available letters"></div>
+
+      <div id="word-display" class="word" aria-live="polite" aria-atomic="true"></div>
+      <section class="hints" aria-labelledby="hints-title">
+        <div class="hints-header">
+          <h3 id="hints-title">Hints</h3>
+          <button type="button" id="hint">Get Hint</button>
+        </div>
+        <ul id="hints-list" aria-live="polite" aria-relevant="additions"></ul>
+      </section>
+
+      <form id="guess-form" class="guess" autocomplete="off">
+        <label for="guess-input">Your word</label>
+        <input id="guess-input" name="guess" type="text" inputmode="text" aria-describedby="guess-help" required>
+        <div id="guess-help">Type a valid word using the letters above</div>
+        <div class="guess-actions">
+          <button type="submit" id="submit-guess">Submit</button>
+          <button type="button" id="shuffle">Shuffle</button>
+          <button type="button" id="hear" title="Hear Word">Hear Word</button>
+        </div>
+      </form>
+    </section>
+
+    <aside id="scoreboard" class="scoreboard" aria-labelledby="score-title">
+      <h2 id="score-title">Score</h2>
+      <div class="score">
+        <output id="score" aria-live="polite">0</output>
+        <span class="score-label">points</span>
+      </div>
+      <div class="stats">
+        <div class="chip lives">
+          <span class="label">Lives</span>
+          <output id="lives" aria-live="polite">❤❤❤</output>
+        </div>
+        <div class="chip streak">
+          <span class="label">Streak</span>
+          <output id="streak" aria-live="polite">0</output>
+          <div id="streak-stars" aria-hidden="true">⭐</div>
+        </div>
+        <div class="chip multiplier">
+          <span class="label">Multiplier</span>
+          <output id="multiplier" aria-live="polite">x1</output>
+        </div>
+        <div class="chip timer">
+          <span class="label">Time</span>
+          <output id="timer" aria-live="polite">0s</output>
+        </div>
+      </div>
+      <div class="progress">
+        <label for="progress">Progress</label>
+        <progress id="progress" max="100" value="0"></progress>
+      </div>
+      <section class="found-words" aria-labelledby="found-title">
+        <h3 id="found-title">Found Words</h3>
+        <ul id="found-list" aria-live="polite" aria-relevant="additions"></ul>
+      </section>
+      <section class="leaderboard" aria-labelledby="leaderboard-title">
+        <h3 id="leaderboard-title">High Scores</h3>
+        <ul id="leaderboard"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <small>© 2025 Spelling Bee</small>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <noscript>JavaScript is required to play the game.</noscript>
+</body>
+</html>
